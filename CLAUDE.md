@@ -55,6 +55,15 @@ lefthook (`lefthook.yml`) manages Git hooks:
 
 Commits will be rejected if lint errors exist. Always ensure `lefthook install` has been run.
 
+### GitHub Actions Lockfile
+
+All actions used by workflows are pinned to commit SHAs in `.github/workflows/actions.lock`.
+
+- After adding a workflow or changing any `uses:`, run `gh actions-lock` and commit the result together. Workflows using an action missing from the lockfile fail at runtime.
+- Never edit `actions.lock` by hand.
+- Check with `gh actions-lock --verify` (also run in CI by `verify-lockfile.yml`).
+- Install: `gh extension install github/gh-actions-lock`
+
 ## Common Development Commands
 
 ### Building
